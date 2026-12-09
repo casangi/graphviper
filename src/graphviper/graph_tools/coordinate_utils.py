@@ -916,9 +916,9 @@ def get_disk_chunk_sizes(
         min_chunk_size: int | None = None
 
         for xds in input_data.values():
-            # DataTree nodes expose their dataset via .ds; plain dicts yield
+            # DataTree nodes expose their dataset via .dataset; plain dicts yield
             # the dataset directly.
-            ds = xds.ds if isinstance(xds, xr.DataTree) else xds
+            ds = xds.dataset if isinstance(xds, xr.DataTree) else xds
 
             if dim not in ds.dims and dim not in ds.coords:
                 continue
